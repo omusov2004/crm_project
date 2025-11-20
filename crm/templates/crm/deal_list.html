@@ -1,0 +1,68 @@
+{% extends "crm/base.html" %}
+
+{% block page_title %}Deals{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-title">All Deals</div>
+
+    <a href="{% url 'deal_create' %}" class="btn">New Deal</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Contact</th>
+                <th>Stage</th>
+                <th>Value</th>
+                <th>Close Date</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for deal in deals %}
+            <tr>
+                <td>
+                    <a href="{% url 'deal_detail' deal.pk %}">
+                        {{ deal.title }}
+                    </a>
+                </td>
+                <td>{{ deal.contact.name }}</td>
+
+                <td>
+                    {% if deal.stage == "new" %}
+                        <span class="tag tag-new">New</span>
+                    {% elif deal.stage == "contacted" %}
+                        <span class="tag tag-contacted">Contacted</span>
+                    {% elif deal.stage == "proposal" %}
+                        <span class="tag tag-proposal">Proposal</span>
+                    {% elif deal.stage == "won" %}
+                        <span class="tag tag-won">Won</span>
+                    {% else %}
+                        <span class="tag tag-lost">Lost</span>
+                    {% endif %}
+                </td>
+
+                <td>€{{ deal.value }}</td>
+                <td>{{ deal.expected_close_date|date:"d M Y" }}</td>
+                <td>{{ deal.lead_score }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">No deals found.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <div class="card-title">Pipeline Insights</div>
+    <p>Total deal value: €{{ total_value }}</p>
+    <p>Average deal value: €{{ avg_value }}</p>
+    <p>Open deals: {{ open_count }}</p>
+    <p>Deals won: {{ won_count }}</p>
+    <p>Deals lost: {{ lost_count }}</p>
+</div>
+{% endblock %}

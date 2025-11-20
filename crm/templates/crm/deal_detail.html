@@ -1,0 +1,45 @@
+{% extends "crm/base.html" %}
+
+{% block page_title %}Deal Detail{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-title">{{ deal.title }}</div>
+
+    <p>Contact:
+        <a href="{% url 'contact_detail' deal.contact.pk %}">
+            {{ deal.contact.name }}
+        </a>
+    </p>
+
+    <p>Status:
+        {% if deal.stage == "new" %}
+            <span class="tag tag-new">New</span>
+        {% elif deal.stage == "contacted" %}
+            <span class="tag tag-contacted">Contacted</span>
+        {% elif deal.stage == "proposal" %}
+            <span class="tag tag-proposal">Proposal</span>
+        {% elif deal.stage == "won" %}
+            <span class="tag tag-won">Won</span>
+        {% else %}
+            <span class="tag tag-lost">Lost</span>
+        {% endif %}
+    </p>
+
+    <p>Value: €{{ deal.value }}</p>
+    <p>Expected close date: {{ deal.expected_close_date|date:"d M Y" }}</p>
+    <p>Lead score: {{ deal.lead_score }}</p>
+
+    <hr style="border-color:#1e293b; margin:20px 0;">
+
+    <p>Update deal stage:</p>
+
+    <a href="{% url 'deal_mark_won' deal.pk %}" class="btn">
+        Mark as won
+    </a>
+
+    <a href="{% url 'deal_mark_lost' deal.pk %}" class="btn-secondary">
+        Mark as lost
+    </a>
+</div>
+{% endblock %}

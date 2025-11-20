@@ -1,0 +1,41 @@
+{% extends "crm/base.html" %}
+
+{% block page_title %}New Contact{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-title">Contact Details</div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-field">
+            <label>Name</label>
+            {{ form.name }}
+        </div>
+
+        <div class="form-field">
+            <label>Email</label>
+            {{ form.email }}
+        </div>
+
+        <div class="form-field">
+            <label>Phone</label>
+            {{ form.phone }}
+        </div>
+
+        <div class="form-field">
+            <label>Company</label>
+            {{ form.company }}
+        </div>
+
+        <div class="form-field">
+            <label>Status</label>
+            {{ form.status }}
+        </div>
+
+        <button class="btn" type="submit">Save Contact</button>
+        <a href="{% url 'contact_list' %}" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

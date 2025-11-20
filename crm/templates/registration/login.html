@@ -1,0 +1,30 @@
+{% extends "crm/base.html" %}
+
+{% block page_title %}Sign in{% endblock %}
+
+{% block content %}
+
+<div class="card"> <div class="card-title">Sign in</div>
+
+{% if form.errors %}
+    <p>Wrong username or password.</p>
+{% endif %}
+
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    <div class="form-field">
+        <label for="id_username">Username</label>
+        {{ form.username }}
+    </div>
+
+    <div class="form-field">
+        <label for="id_password">Password</label>
+        {{ form.password }}
+    </div>
+
+    <button type="submit" class="btn">Sign in</button>
+</form>
+</div>
+
+{% endblock %}

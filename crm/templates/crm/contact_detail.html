@@ -1,0 +1,73 @@
+{% extends "crm/base.html" %}
+
+{% block page_title %}{{ contact.name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-title">{{ contact.name }}</div>
+
+    <p>Email: {{ contact.email }}</p>
+    <p>Phone: {{ contact.phone|default:"-" }}</p>
+    <p>Company: {{ contact.company|default:"-" }}</p>
+
+    <p>Status:
+        {% if contact.status == "lead" %}
+            <span class="tag tag-lead">Lead</span>
+        {% elif contact.status == "prospect" %}
+            <span class="tag tag-prospect">Prospect</span>
+        {% else %}
+            <span class="tag tag-customer">Customer</span>
+        {% endif %}
+    </p>
+
+    <hr style="border-color:#1e293b; margin:20px 0;">
+
+    <div class="card-title">Deals for this contact</div>
+
+    <a href="{% url 'deal_create' %}" class="btn">Add Deal</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Stage</th>
+                <th>Value</th>
+                <th>Close Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for deal in contact.deals.all %}
+            <tr>
+                <td>
+                    <a href="{% url 'deal_detail' deal.pk %}">
+                        {{ deal.title }}
+                    </a>
+                </td>
+
+                <td>
+                    {% if deal.stage == "new" %}
+                        <span class="tag tag-new">New</span>
+                    {% elif deal.stage == "contacted" %}
+                        <span class="tag tag-contacted">Contacted</span>
+                    {% elif deal.stage == "proposal" %}
+                        <span class="tag tag-proposal">Proposal</span>
+                    {% elif deal.stage == "won" %}
+                        <span class="tag tag-won">Won</span>
+                    {% else %}
+                        <span class="tag tag-lost">Lost</span>
+                    {% endif %}
+                </td>
+
+                <td>€{{ deal.value }}</td>
+                <td>{{ deal.expected_close_date|date:"d M Y" }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4">No deals for this contact yet.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

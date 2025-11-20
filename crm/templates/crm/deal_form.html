@@ -1,0 +1,52 @@
+{% extends "crm/base.html" %}
+
+{% block page_title %}New Deal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-title">Deal Details</div>
+
+    {% if form.errors %}
+    <div style="margin-bottom: 16px; padding: 10px; border-radius: 8px; border: 1px solid #f97373; color: #fecaca; background:#450a0a;">
+        There is a problem with the form. Check the fields.
+    </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-field">
+            <label>Contact</label>
+            {{ form.contact.errors }}
+            {{ form.contact }}
+        </div>
+
+        <div class="form-field">
+            <label>Title</label>
+            {{ form.title.errors }}
+            {{ form.title }}
+        </div>
+
+        <div class="form-field">
+            <label>Value</label>
+            {{ form.value.errors }}
+            {{ form.value }}
+        </div>
+
+        <div class="form-field">
+            <label>Stage</label>
+            {{ form.stage.errors }}
+            {{ form.stage }}
+        </div>
+
+        <div class="form-field">
+            <label>Expected Close Date</label>
+            {{ form.expected_close_date.errors }}
+            {{ form.expected_close_date }}
+        </div>
+
+        <button type="submit" class="btn">Save Deal</button>
+        <a href="{% url 'deal_list' %}" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
